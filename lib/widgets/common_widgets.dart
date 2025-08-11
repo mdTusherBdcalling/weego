@@ -81,6 +81,7 @@ Widget commonTextfield(
   String? assetIconPath,
   Color borderColor = AppColors.primary,
   int maxLine = 1,
+  Color? fillColor,
   Function(String)? onsubmit,
   Function(String)? onChnage,
 }) {
@@ -111,7 +112,7 @@ Widget commonTextfield(
               decoration: InputDecoration(
                 contentPadding: const EdgeInsets.all(12.0),
                 hintText: title,
-                fillColor: Color(0xFFFCFEF4),
+                fillColor: fillColor??Color(0xFFFCFEF4),
                 filled: true,
                 hintStyle: TextStyle(fontSize: 16, color: AppColors.textSecondary),
                 border: InputBorder.none,
@@ -315,12 +316,13 @@ Widget buildOTPTextField(
   );
 }
 
-AppBar authAppBar(String title,{Color textColor= Colors.white}) {
+AppBar authAppBar(String title,{Color textColor= Colors.white,Color iconColor=AppColors.primary}) {
   return AppBar(
     elevation: 0,
     backgroundColor: Colors.transparent,
+    surfaceTintColor: Colors.transparent,
     leading: IconButton(
-      icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.primary),
+      icon: Icon(Icons.arrow_back_ios_new, color: iconColor),
       onPressed: () => Get.back(),
     ),
     title: commonText(title, size: 20, isBold: true, color:textColor),
@@ -501,6 +503,52 @@ Widget commonCheckbox({
       if (label.isNotEmpty)
         Flexible(child: commonText(label, size: 14,color: textColor)),
     ],
+  );
+}
+
+
+
+Widget commonDropdown({
+  required String hintText,
+  required List<String> items,
+  required String? value,
+  required Function(String?) onChanged,
+  Color fillColor = Colors.white,
+  Color borderColor = AppColors.primary,
+  double borderRadius = 8,
+  double horizontalPadding = 12,
+  double verticalPadding = 0,
+  Color textColor = AppColors.black,
+}) {
+  return Container(
+    width: double.infinity,
+    padding: EdgeInsets.symmetric(
+      horizontal: horizontalPadding,
+      vertical: verticalPadding,
+    ),
+    decoration: BoxDecoration(
+      color: fillColor,
+      borderRadius: BorderRadius.circular(borderRadius),
+      border: Border.all(color: borderColor),
+    ),
+    child: DropdownButtonHideUnderline(
+      child: DropdownButton<String>(
+        dropdownColor: AppColors.white,
+        iconEnabledColor: textColor,
+        value: value != '' ? value : null,
+        hint: commonText(
+          hintText,
+          color: textColor.withOpacity(0.7),
+        ),
+        items: items
+            .map((item) => DropdownMenuItem(
+                  value: item,
+                  child: commonText(item, color: textColor),
+                ))
+            .toList(),
+        onChanged: onChanged,
+      ),
+    ),
   );
 }
 
